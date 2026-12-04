@@ -1,0 +1,72 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+figure{
+    display: block;
+}
+img{
+    max-width:100%;
+    height:auto;
+}
+.block figure{
+    position:relative;
+    width: 289px;
+    height: 289px;
+}
+.block figure::before{
+    position:absolute;
+    content:"";
+    width: 540px;
+    height: 540px;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    background-image: url("images/polygon.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    animation-name: antipolygon;
+    animation-duration: 120s;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-play-state: running;
+    z-index: -1;
+}
+.block figure img{
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: relative;
+     animation-name: polygon;
+    animation-duration: 120s;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-play-state: running;
+    z-index:1;
+}
+
+@keyframes antipolygon{
+    from{
+        transform: translate(-50%, -50%) rotate(0deg);
+
+    }
+    to{
+        transform: translate(-50%, -50%) rotate(-360deg);
+    }
+}
+@keyframes polygon{
+    from{
+         transform: rotate(0deg);
+    }
+    to{
+         transform: rotate(360deg); 
+    }
+}
